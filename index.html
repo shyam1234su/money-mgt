@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Simple Money Manager – track income and expenses, filter by date, export to CSV, and manage transactions locally in your browser." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Simple Money Manager</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <!-- Open Graph -->
+  <meta property="og:title" content="Simple Money Manager" />
+  <meta property="og:description" content="Track income and expenses, filter by date, and export CSV. Data stays in your browser." />
+  <meta property="og:type" content="website" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Simple Money Manager" />
+  <meta name="twitter:description" content="Track income and expenses, filter by date, and export CSV. Data stays in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Simple Money Manager",
+    "url": "index.html",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <h1><img src="assets/logo.svg" alt="Logo" class="logo"/>Simple Money Manager</h1>
+    <div class="settings">
+      <label for="currency">Currency</label>
+      <select id="currency">
+        <option value="INR" selected>INR (₹)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="JPY">JPY (¥)</option>
+      </select>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="dashboard">Dashboard</button>
+    <button class="tab" data-tab="transactions">Transactions</button>
+    <a class="tab" href="investments.html">Investments</a>
+  </nav>
+
+  <main>
+    <!-- Dashboard (simple KPIs only) -->
+    <section id="dashboard" class="tab-content active">
+      <div class="cards">
+        <div class="card">
+          <div class="card-title">Income (this month)</div>
+          <div id="kpi-income" class="kpi">₹0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Expense (this month)</div>
+          <div id="kpi-expense" class="kpi">₹0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Net (this month)</div>
+          <div id="kpi-net" class="kpi">₹0.00</div>
+        </div>
+      </div>
+      <p class="muted" style="margin-top:10px">Tip: Add transactions to keep these numbers updated.</p>
+
+      <!-- Add Transaction (Dashboard) -->
+      <div class="panel">
+        <h3>Add Transaction</h3>
+        <form id="txForm" class="form-grid">
+          <label>Date<input type="date" id="txDate" required /></label>
+          <label>Type
+            <select id="txType">
+              <option>Expense</option>
+              <option>Income</option>
+            </select>
+          </label>
+          <label>Account<input type="text" id="txAccount" placeholder="Cash" /></label>
+          <label>Category
+            <select id="txCategory"></select>
+          </label>
+          <label>Amount<input type="number" id="txAmount" step="0.01" min="0" required /></label>
+          <label>Notes<input type="text" id="txNotes" /></label>
+          <button type="submit" class="btn primary">Add</button>
+        </form>
+        <p class="muted" style="margin-top:8px">Only 6 fields: Date, Type, Account, Category, Amount, Notes (optional).</p>
+      </div>
+
+      <!-- Transactions (Dashboard) -->
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Transactions</h3>
+          <div class="filters">
+            <label>From<input type="date" class="date-input" id="filterFrom"></label>
+            <label>To<input type="date" class="date-input" id="filterTo"></label>
+            <button id="applyFilters" class="btn">Apply</button>
+          </div>
+        </div>
+        <table id="txTable" class="table"></table>
+        <div class="actions">
+          <div class="downloads">
+            <button id="downloadAll" class="btn">Download All (CSV)</button>
+            <button id="downloadIncome" class="btn">Download Income (CSV)</button>
+            <button id="downloadExpenses" class="btn">Download Expenses (CSV)</button>
+          </div>
+          <button id="deleteSelected" class="btn danger">Delete Selected</button>
+        </div>
+      </div>
+
+      
+    </section>
+
+
+    <!-- Transactions -->
+    <section id="transactions" class="tab-content">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Transactions</h3>
+          <div class="filters">
+            <label>From<input type="date" class="date-input" id="filterFrom2"></label>
+            <label>To<input type="date" class="date-input" id="filterTo2"></label>
+            <button id="applyFilters2" class="btn">Apply</button>
+          </div>
+        </div>
+        <table id="txTable2" class="table"></table>
+        <div class="actions">
+          <div class="downloads">
+            <button id="downloadAll2" class="btn">Download All (CSV)</button>
+            <button id="downloadIncome2" class="btn">Download Income (CSV)</button>
+            <button id="downloadExpenses2" class="btn">Download Expenses (CSV)</button>
+          </div>
+          <button id="deleteSelected2" class="btn danger">Delete Selected</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-cta">
+      <div class="cta-text">
+        <strong>College project or website needed?</strong> Contact me directly. 📞 6369533122
+      </div>
+      <div class="cta-buttons">
+        <a class="btn whatsapp" href="https://wa.me/916369533122?text=Hi%20I%20saw%20your%20Money%20Manager%20site.%20I%20want%20a%20website/college%20project." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn outline" href="tel:+916369533122">Call Now</a>
+      </div>
+    </div>
+  </footer>
+  <script src="db.js"></script>
+  <script src="script.js"></script>
+</html>

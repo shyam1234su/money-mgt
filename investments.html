@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Investments Ledger – track principal and interest entries with date filters and CSV export. Data stays in your browser." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Investments – Simple Money Manager</title>
+  <!-- Open Graph -->
+  <meta property="og:title" content="Investments – Simple Money Manager" />
+  <meta property="og:description" content="Track principal and interest with filters and CSV export. Local-first – your data stays in your browser." />
+  <meta property="og:type" content="website" />
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Investments – Simple Money Manager" />
+  <meta name="twitter:description" content="Track principal and interest with filters and CSV export. Local-first – your data stays in your browser." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Investments – Simple Money Manager",
+    "url": "investments.html",
+    "inLanguage": "en"
+  }
+  </script>
+</head>
+<body>
+  <header class="app-header">
+    <h1><img src="assets/logo.svg" alt="Logo" class="logo"/>Simple Money Manager</h1>
+    <div class="settings">
+      <label for="invCurrency">Currency</label>
+      <select id="invCurrency">
+        <option value="INR" selected>INR (₹)</option>
+        <option value="USD">USD ($)</option>
+        <option value="EUR">EUR (€)</option>
+        <option value="GBP">GBP (£)</option>
+        <option value="JPY">JPY (¥)</option>
+      </select>
+    </div>
+  </header>
+
+  <!-- Tabs menu to match other pages -->
+  <nav class="tabs">
+    <a class="tab" href="index.html#dashboard">Dashboard</a>
+    <a class="tab" href="index.html#transactions">Transactions</a>
+    <a class="tab active" href="investments.html">Investments</a>
+  </nav>
+
+  <main>
+    <section class="panel">
+      <h3>Add Entry</h3>
+      <form id="invForm" class="form-grid">
+        <label>Date<input type="date" id="invDate" required /></label>
+        <label>Name<input type="text" id="invName" placeholder="Person/Account" required /></label>
+        <label>Type
+          <select id="invType">
+            <option>Daily</option>
+            <option>Weekly</option>
+            <option>Monthly</option>
+          </select>
+        </label>
+        <label>Principal<input type="number" id="invPrincipal" step="0.01" min="0" required /></label>
+        <label>Interest<input type="number" id="invInterest" step="0.01" min="0" required /></label>
+        <button type="submit" class="btn primary">Add</button>
+      </form>
+      <p class="muted" style="margin-top:8px">Track by Date, Name, Type, Principal, Interest.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h3>Monthly Ledger</h3>
+        <div class="filters">
+          <label>From<input type="date" class="date-input" id="invFrom"></label>
+          <label>To<input type="date" class="date-input" id="invTo"></label>
+          <button id="invApply" class="btn">Apply</button>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin:8px 0 4px 0">
+        <div class="card">
+          <div class="card-title">Total Principal (period)</div>
+          <div id="invTotalPrincipal" class="kpi">₹0.00</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Total Interest (period)</div>
+          <div id="invTotalInterest" class="kpi">₹0.00</div>
+        </div>
+      </div>
+
+      
+
+      <div class="table-wrap">
+        <table id="invTable" class="table"></table>
+      </div>
+
+      <div class="actions">
+        <div class="downloads">
+          <button id="invDownloadAll" class="btn">Download (CSV)</button>
+        </div>
+        <button id="invDelete" class="btn danger">Delete Selected</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-cta">
+      <div class="cta-text">
+        <strong>College project or website needed?</strong> Contact me directly. 📞 6369533122
+      </div>
+      <div class="cta-buttons">
+        <a class="btn whatsapp" href="https://wa.me/916369533122?text=Hi%20I%20saw%20your%20Money%20Manager%20site.%20I%20want%20a%20website/college%20project." target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn outline" href="tel:+916369533122">Call Now</a>
+      </div>
+    </div>
+  </footer>
+  <script src="db.js"></script>
+  <script src="investments.js"></script>
+</body>
+</html>
